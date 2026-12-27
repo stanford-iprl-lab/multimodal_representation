@@ -357,19 +357,16 @@ class selfsupervised:
             "Number of files in multifile dataset = {}".format(len(filename_list))
         )
 
-        val_filename_list = []
-
-        val_index = np.random.randint(
-            0, len(filename_list), int(len(filename_list) * self.configs["val_ratio"])
+        num_val = int(len(filename_list) * self.configs["val_ratio"])
+        indices = (
+            np.random.choice(len(filename_list), num_val, replace=False)
+            if num_val else []
         )
-
-        for index in val_index:
-            val_filename_list.append(filename_list[index])
-
-        while val_index.size > 0:
-            filename_list.pop(val_index[0])
-            val_index = np.where(val_index > val_index[0], val_index - 1, val_index)
-            val_index = val_index[1:]
+        val_filename_list = [filename_list[i] for i in indices]
+        held_out = set(indices)
+        filename_list = [
+            name for i, name in enumerate(filename_list) if i not in held_out
+        ]
 
         self.logger.print("Initial finished")
 
