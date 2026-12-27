@@ -137,8 +137,6 @@ def augment_val(val_filename_list, filename_list):
         if found:
             if filename1 in filename_list1:
                 filename_list1.remove(filename1)
-
-            if filename1 not in val_filename_list:
                 val_filename_list1.append(filename1)
 
     val_filename_list1 += val_filename_list
